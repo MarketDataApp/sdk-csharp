@@ -79,6 +79,14 @@ public record OptionsChainRequest
     /// <summary>Return the chain as-of this historical date rather than live.</summary>
     public DateOnly? Date { get; init; }
 
+    /// <summary>
+    /// Pricing model for <c>iv</c> and the greeks on a historical request (<see cref="Date"/>).
+    /// Omitting it applies the API's broker-convention default. Setting it requires a paid plan: on
+    /// other plans the API answers HTTP 402, raised as a <see cref="Exceptions.MarketDataException"/> with
+    /// <see cref="Exceptions.MarketDataException.StatusCode"/> 402.
+    /// </summary>
+    public PricingModel? Model { get; init; }
+
     /// <summary>Initializes the request with the required underlying <paramref name="symbol"/>.</summary>
     public OptionsChainRequest(string symbol)
     {
