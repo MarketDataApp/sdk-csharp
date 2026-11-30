@@ -581,7 +581,9 @@ var resp = await client.Options.GetQuoteAsync(
     });
 ```
 
-Optional date-window fields: `Date`, `From`/`To`.
+Optional date-window fields: `Date`, `From`/`To`. `Model` overrides the pricing model for
+`iv`/the greeks on a historical (`Date`/`From`/`To`) request — requires a paid plan; other
+plans get HTTP 402.
 `OptionsQuotesResponse.Values` — `IReadOnlyList<OptionQuote>`.
 CSV variant: `GetQuoteCsvAsync`.
 
@@ -611,7 +613,8 @@ var resp = await client.Options.GetChainAsync(
 `OptionsChainRequest` filters: `Expiration`, `Weekly`, `Monthly`, `Quarterly`, `Am`, `Pm`,
 `NonStandard`, `Strike`, `Delta`, `StrikeLimit`, `StrikeRangeFilter`, `MinBid`, `MaxBid`,
 `MinAsk`, `MaxAsk`, `MaxBidAskSpread`, `MaxBidAskSpreadPct`, `MinOpenInterest`, `MinVolume`,
-`Side`, `Date`.
+`Side`, `Date`, `Model` (pricing model for `iv`/the greeks on a historical `Date` request —
+requires a paid plan; other plans get HTTP 402).
 
 CSV variant: `GetChainCsvAsync`.
 

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `PricingModel` enum (Bsm, Bjs, Crr, Baw) selecting the pricing model for iv and greeks on a historical options request (API release 3.0.0).
+- `OptionsChainRequest.Model`, `OptionsQuoteRequest.Model`, and `OptionsQuotesRequest.Model`: the API's new `model` parameter. Omitting it applies the broker-convention default (API release 3.0.0).
+
 ### Fixed
 
 - `GetEarningsAsync` and `GetEarningsCsvAsync` with `Countback` and no `To` now send
