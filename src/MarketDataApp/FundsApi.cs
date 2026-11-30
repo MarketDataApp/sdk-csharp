@@ -92,7 +92,7 @@ public sealed class FundsApi
     /// <param name="countback">Number of candles counting back from <paramref name="to"/> (or today); cannot be combined with <paramref name="from"/>.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="symbol"/> is null or blank, or the date window is invalid (<paramref name="date"/> combined with <paramref name="from"/>/<paramref name="to"/>, <paramref name="countback"/> combined with <paramref name="from"/>, or <paramref name="from"/> after <paramref name="to"/>).</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="countback"/> is zero or negative.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
@@ -112,7 +112,7 @@ public sealed class FundsApi
     /// <param name="request">The endpoint parameters.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException">The request's date window is invalid (<c>Date</c> combined with <c>From</c>/<c>To</c>, <c>Countback</c> combined with <c>From</c>, or <c>From</c> after <c>To</c>).</exception>
     /// <exception cref="ArgumentOutOfRangeException">The request's <c>Countback</c> is zero or negative.</exception>

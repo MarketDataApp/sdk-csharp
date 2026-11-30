@@ -373,7 +373,7 @@ public sealed class OptionsApi
     /// <param name="userInput">Free-form contract description, e.g. <c>AAPL 7/28/2023 200 Call</c>.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="userInput"/> is null or blank.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
@@ -392,7 +392,7 @@ public sealed class OptionsApi
     /// <param name="request">The endpoint parameters.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
@@ -418,7 +418,7 @@ public sealed class OptionsApi
     /// <param name="date">Historical as-of date.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="symbol"/> is null or blank.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
@@ -437,7 +437,7 @@ public sealed class OptionsApi
     /// <param name="request">The endpoint parameters.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
@@ -466,7 +466,7 @@ public sealed class OptionsApi
     /// <param name="to">End of the historical window (inclusive).</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="optionSymbol"/> is null or blank, or <paramref name="date"/> is combined with <paramref name="from"/>/<paramref name="to"/>, or <paramref name="from"/> is after <paramref name="to"/>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed, e.g. an expired contract (HTTP 400).</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
@@ -485,7 +485,7 @@ public sealed class OptionsApi
     /// <param name="request">The endpoint parameters.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException">The request combines <c>Date</c> with <c>From</c>/<c>To</c>, or has <c>From</c> after <c>To</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed, e.g. an expired contract (HTTP 400).</exception>
@@ -517,7 +517,7 @@ public sealed class OptionsApi
     /// <param name="to">End of the historical window (inclusive).</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight requests.</param>
-    /// <returns>One CSV response per requested symbol, keyed by symbol.</returns>
+    /// <returns>One CSV response per requested symbol, keyed by symbol; a symbol with no data has <see cref="MarketDataResponse{T}.IsNoData"/> set to <c>true</c> and an empty <see cref="CsvResponse.Csv"/>.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="optionSymbols"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException"><paramref name="optionSymbols"/> is empty or contains a blank symbol, or <paramref name="date"/> is combined with <paramref name="from"/>/<paramref name="to"/>, or <paramref name="from"/> is after <paramref name="to"/>.</exception>
     /// <exception cref="BadRequestException">The API rejected a request as malformed, e.g. an expired contract (HTTP 400).</exception>
@@ -538,7 +538,7 @@ public sealed class OptionsApi
     /// <param name="request">The endpoint parameters.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight requests.</param>
-    /// <returns>One CSV response per requested symbol, keyed by symbol.</returns>
+    /// <returns>One CSV response per requested symbol, keyed by symbol; a symbol with no data has <see cref="MarketDataResponse{T}.IsNoData"/> set to <c>true</c> and an empty <see cref="CsvResponse.Csv"/>.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException">The request combines <c>Date</c> with <c>From</c>/<c>To</c>, or has <c>From</c> after <c>To</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected a request as malformed, e.g. an expired contract (HTTP 400).</exception>
@@ -595,7 +595,7 @@ public sealed class OptionsApi
     /// <param name="date">Historical as-of date.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="symbol"/> is null or blank, or a min filter exceeds its max counterpart.</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="delta"/> is outside [-1, 1], <paramref name="strikeLimit"/> is not positive, or a spread/open-interest/volume filter is negative.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
@@ -615,7 +615,7 @@ public sealed class OptionsApi
     /// <param name="request">The endpoint parameters.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException">A min filter on the request exceeds its max counterpart.</exception>
     /// <exception cref="ArgumentOutOfRangeException">The request's <c>Delta</c> is outside [-1, 1], its <c>StrikeLimit</c> is not positive, or a spread/open-interest/volume filter is negative.</exception>

@@ -526,7 +526,7 @@ public sealed class StocksApi
     /// <param name="week52">Include the 52-week high and low on the quote.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="symbol"/> is null or blank.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
@@ -545,7 +545,7 @@ public sealed class StocksApi
     /// <param name="request">The endpoint parameters.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
@@ -572,7 +572,7 @@ public sealed class StocksApi
     /// <param name="symbols">The ticker symbols to price.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="symbols"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException"><paramref name="symbols"/> is empty or contains a blank symbol.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
@@ -592,7 +592,7 @@ public sealed class StocksApi
     /// <param name="request">The endpoint parameters.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
@@ -615,7 +615,7 @@ public sealed class StocksApi
     /// <param name="symbol">The ticker symbol.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="symbol"/> is null or blank.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
@@ -634,7 +634,7 @@ public sealed class StocksApi
     /// <param name="request">The endpoint parameters.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
@@ -661,7 +661,7 @@ public sealed class StocksApi
     /// <param name="week52">Include the 52-week high and low on each quote.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="symbols"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException"><paramref name="symbols"/> is empty or contains a blank symbol.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
@@ -681,7 +681,7 @@ public sealed class StocksApi
     /// <param name="request">The endpoint parameters.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
@@ -717,7 +717,7 @@ public sealed class StocksApi
     /// <param name="adjustDividends">Adjust prices for dividends.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="symbol"/> is null or blank, or the date window is invalid (<paramref name="date"/> combined with <paramref name="from"/>/<paramref name="to"/>, <paramref name="countback"/> combined with <paramref name="from"/>, or <paramref name="from"/> after <paramref name="to"/>).</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="countback"/> is zero or negative.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
@@ -737,7 +737,7 @@ public sealed class StocksApi
     /// <param name="request">The endpoint parameters.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException">The request's date window is invalid (<c>Date</c> combined with <c>From</c>/<c>To</c>, <c>Countback</c> combined with <c>From</c>, or <c>From</c> after <c>To</c>).</exception>
     /// <exception cref="ArgumentOutOfRangeException">The request's <c>Countback</c> is zero or negative.</exception>
@@ -790,7 +790,7 @@ public sealed class StocksApi
     /// <param name="countback">Number of articles counting back from <paramref name="to"/> (or today); cannot be combined with <paramref name="from"/>.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="symbol"/> is null or blank, or the date window is invalid (<paramref name="date"/> combined with <paramref name="from"/>/<paramref name="to"/>, <paramref name="countback"/> combined with <paramref name="from"/>, or <paramref name="from"/> after <paramref name="to"/>).</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="countback"/> is zero or negative.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
@@ -810,7 +810,7 @@ public sealed class StocksApi
     /// <param name="request">The endpoint parameters.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException">The request's date window is invalid (<c>Date</c> combined with <c>From</c>/<c>To</c>, <c>Countback</c> combined with <c>From</c>, or <c>From</c> after <c>To</c>).</exception>
     /// <exception cref="ArgumentOutOfRangeException">The request's <c>Countback</c> is zero or negative.</exception>
@@ -844,7 +844,7 @@ public sealed class StocksApi
     /// <param name="report">Fetch one specific report period (e.g. <c>2023-Q4</c>); cannot be combined with any date-window field.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="symbol"/> is null or blank, <paramref name="report"/> is combined with a date-window field, or the date window is invalid (<paramref name="date"/> combined with <paramref name="from"/>/<paramref name="to"/>, <paramref name="countback"/> combined with <paramref name="from"/>, or <paramref name="from"/> after <paramref name="to"/>).</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="countback"/> is zero or negative.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
@@ -864,7 +864,7 @@ public sealed class StocksApi
     /// <param name="request">The endpoint parameters.</param>
     /// <param name="options">Optional per-request overrides merged over the client defaults.</param>
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
-    /// <returns>The raw CSV payload plus response metadata (request id, status, rate limit).</returns>
+    /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException">The request combines <c>Report</c> with a date-window field, or its date window is invalid (<c>Date</c> combined with <c>From</c>/<c>To</c>, <c>Countback</c> combined with <c>From</c>, or <c>From</c> after <c>To</c>).</exception>
     /// <exception cref="ArgumentOutOfRangeException">The request's <c>Countback</c> is zero or negative.</exception>
@@ -958,23 +958,24 @@ public sealed class StocksApi
         return parts.Any(response => response.StatusCode == 203) ? 203 : 200;
     }
 
+    /// <summary>Joins the CSV parts of a chunked candles request into one CSV text.</summary>
+    /// <param name="responses">The parts, in chunk order.</param>
+    /// <param name="includesHeaders">Whether each data part starts with a header row.</param>
+    /// <returns>The rows of every data part, under the first data part's header row when headers are on; parts with no data add nothing.</returns>
     private static string MergeCandleCsv(IReadOnlyList<CsvResponse> responses, bool includesHeaders)
     {
         var builder = new StringBuilder();
         var headerWritten = false;
-        foreach (var response in responses)
+        foreach (var response in responses.Where(response => !response.IsNoData))
         {
             var csv = response.Csv;
-            if (csv.Length == 0)
-            {
-                continue;
-            }
-
             if (headerWritten && includesHeaders)
             {
                 var newline = csv.IndexOf('\n');
                 csv = newline < 0 ? string.Empty : csv[(newline + 1)..];
             }
+
+            headerWritten = true;
 
             if (csv.Length == 0)
             {
@@ -987,7 +988,6 @@ public sealed class StocksApi
             }
 
             builder.Append(csv);
-            headerWritten = true;
         }
 
         return builder.ToString();

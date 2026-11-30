@@ -682,8 +682,9 @@ var user = await client.Utilities.GetUserAsync();
 
 ## CSV responses
 
-Every typed endpoint has a `Get*CsvAsync` counterpart. CSV responses expose the raw
-text through `Values`, `Csv`, and `RawBody` (all equivalent):
+Every typed endpoint has a `Get*CsvAsync` counterpart. CSV responses expose the CSV
+text through `Values` and `Csv` (equivalent), without a leading byte order mark;
+`RawBody` keeps the body as the API sent it:
 
 ```csharp
 var response = await client.Stocks.GetPricesCsvAsync(
@@ -700,6 +701,11 @@ File.WriteAllText("prices.csv", response.Csv);
 
 `CsvResponse` carries the same metadata as typed responses: `StatusCode`, `RequestUrl`,
 `RequestId`, `RateLimit`, `IsNoData`, `IsComposite`, and `Parts`.
+
+A CSV request ends as the same request in JSON does. When the API reports no data (its CSV
+empty answer, or any 404, including a 404 error table), `IsNoData` is `true`, `Csv` is empty,
+and `SaveToFile` writes an empty `.csv` file. In a chunked `GetCandlesCsvAsync`, parts with no
+data add no rows.
 
 ---
 

@@ -21,6 +21,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reports, leave `Countback` unset.
 - The XML docs of `StockEarning.ReportTime` list the values the API sends: `"before open"`,
   `"after close"`, `"during market hours"`, or `null`.
+- The `*CsvAsync` methods no longer return the API's no-data answers or its 404 error tables
+  as data. The CSV empty answer (`0` over `""`, or `""` alone with headers off) and any 404,
+  including the `s,errmsg` error table, now give `IsNoData` = `true` and an empty `Csv`, as
+  the JSON form of the same request does, and `SaveToFile(".csv")` writes an empty file.
+  Before, they came back as the CSV text, and with headers off the empty answer threw a raw
+  `InvalidOperationException`. A leading byte order mark is removed from `Csv`; `RawBody`
+  keeps the body as the API sent it. (#144)
+- The chunked `GetCandlesCsvAsync` merge leaves out parts with no data, so they add no rows
+  and never become the header row, and removes a leading byte order mark from each part. The
+  composite `IsNoData` and status count only the parts with data. (#144)
 
 ## [1.1.0] - 2026-11-27
 
