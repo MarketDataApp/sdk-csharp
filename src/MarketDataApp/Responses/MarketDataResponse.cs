@@ -83,13 +83,14 @@ public abstract record MarketDataResponse<T> : IMarketDataResponse
     private byte[] SelectBytesForExtension(string path) =>
         RepresentationForExtension(Path.GetExtension(path)) ?? RawBodyBytes;
 
-    // Returns this response's bytes for the requested extension, or null when it cannot provide
-    // that format (signalling the caller to fall back to the raw body).
+    /// <summary>Returns this response's bytes for a file extension.</summary>
+    /// <param name="extension">The file extension, with its leading dot.</param>
+    /// <returns>The raw body for the response's own JSON or HTML format, the UTF-8 <see cref="CsvResponse.Csv"/> text for a CSV response, or <see langword="null"/> when the response cannot provide that format.</returns>
     private byte[]? RepresentationForExtension(string extension) =>
         extension.ToLowerInvariant() switch
         {
             ".json" when IsJson => RawBodyBytes,
-            ".csv" when IsCsv => RawBodyBytes,
+            ".csv" when this is CsvResponse csv => Encoding.UTF8.GetBytes(csv.Csv),
             ".html" or ".htm" when IsHtml => RawBodyBytes,
             _ => null,
         };

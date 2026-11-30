@@ -266,9 +266,11 @@ internal sealed class ApiClient : IDisposable
                 requestUri);
             activity?.SetTag("http.response.status_code", (int)response.StatusCode);
             activity?.SetTag("marketdata.request_id", requestId);
-            // A 2xx or 404 is a usable response (404 == "no data"); anything else is mapped to an
-            // exception here. On the usable path control falls through to the shared return below.
-            if ((int)response.StatusCode is not (>= 200 and < 300 or 404))
+            // A 2xx, or a 404 that is the no-data answer, is a usable response; anything else,
+            // including a 404 whose JSON or CSV body reports s = error, is mapped to an exception.
+            if ((int)response.StatusCode is not (>= 200 and < 300 or 404)
+                || (response.StatusCode == HttpStatusCode.NotFound
+                    && ResponseBody.IsError(ResponseBody.ReadText(body))))
             {
                 throw CreateException(response.StatusCode, requestUri, requestId, response.Headers, body);
             }
@@ -391,8 +393,13 @@ internal sealed class ApiClient : IDisposable
         return builder.Uri;
     }
 
-    // A 404 is handled as a successful no-data response upstream (SendOnceWithinGateAsync) and never
-    // reaches this mapper, so there is no NotFound arm; NotFoundException remains part of the taxonomy.
+    /// <summary>Maps an HTTP error status to the SDK exception for it.</summary>
+    /// <param name="statusCode">The HTTP status; a 404 reaches this mapper only when its body reports <c>s</c> = <c>error</c>.</param>
+    /// <param name="requestUri">The URL that was requested.</param>
+    /// <param name="requestId">The server request id, or <see langword="null"/>.</param>
+    /// <param name="headers">The response headers, read for <c>Retry-After</c>.</param>
+    /// <param name="body">The raw response body, quoted in the message.</param>
+    /// <returns>The exception to throw.</returns>
     private MarketDataException CreateException(
         HttpStatusCode statusCode,
         Uri requestUri,
@@ -413,6 +420,7 @@ internal sealed class ApiClient : IDisposable
         {
             HttpStatusCode.BadRequest => new BadRequestException(message, context),
             HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden => new AuthenticationException(message, context),
+            HttpStatusCode.NotFound => new NotFoundException(message, context),
             HttpStatusCode.TooManyRequests => new RateLimitException(message, context, ParseRetryAfter(headers)),
             >= HttpStatusCode.InternalServerError => new ServerException(message, context, ParseRetryAfter(headers)),
             _ => new MarketDataExceptionAdapter(message, context)

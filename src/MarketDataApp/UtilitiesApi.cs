@@ -15,6 +15,7 @@ public sealed class UtilitiesApi
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
     /// <returns>One <c>ServiceStatus</c> per service (name, online flag, 30/90-day uptime); the reading also feeds the SDK's retry gate.</returns>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
+    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -65,6 +66,7 @@ public sealed class UtilitiesApi
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
     /// <returns>The observed headers as a case-insensitive name/value dictionary.</returns>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
+    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -98,6 +100,7 @@ public sealed class UtilitiesApi
     /// <param name="cancellationToken">Cancels the in-flight request.</param>
     /// <returns>The user's quota counters and options-data permission; the canonical live values come from the <c>x-api-ratelimit-*</c> headers surfaced on <see cref="MarketDataClient.LatestRateLimit"/>.</returns>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
+    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>

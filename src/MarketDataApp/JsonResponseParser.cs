@@ -272,10 +272,47 @@ internal static class JsonResponseParser
         }
     }
 
+    /// <summary>Wraps decoded JSON values and the response metadata in a typed response.</summary>
+    /// <typeparam name="TResponse">The typed response to create.</typeparam>
+    /// <typeparam name="T">The type of the decoded values.</typeparam>
+    /// <param name="response">The HTTP response the values were decoded from.</param>
+    /// <param name="values">The decoded values.</param>
+    /// <param name="customize">Sets the response's extra properties; <see langword="null"/> for none.</param>
+    /// <returns>The typed response; <c>IsNoData</c> is true for a 404 or a JSON status of <c>no_data</c>.</returns>
     public static TResponse CreateResponse<TResponse, T>(
         InternalApiResponse response,
         T values,
         Func<TResponse, TResponse>? customize = null)
+        where TResponse : MarketDataResponse<T>, new() =>
+        CreateResponse(response, values, IsNoData(response), customize);
+
+    /// <summary>Wraps a CSV body and the response metadata in a <see cref="CsvResponse"/>.</summary>
+    /// <param name="response">The HTTP response.</param>
+    /// <returns>The CSV text without a leading byte order mark; empty, with <c>IsNoData</c> true, for a 404 or a body that holds no data.</returns>
+    public static CsvResponse CreateCsvResponse(InternalApiResponse response)
+    {
+        var text = ResponseBody.ReadText(response.Body);
+        var isNoData = response.StatusCode == 404 || ResponseBody.IsCsvNoData(text);
+        return CreateResponse<CsvResponse, string>(
+            response,
+            isNoData ? string.Empty : text,
+            isNoData,
+            customize: null);
+    }
+
+    /// <summary>Wraps values and the response metadata in a typed response with a given no-data state.</summary>
+    /// <typeparam name="TResponse">The typed response to create.</typeparam>
+    /// <typeparam name="T">The type of the values.</typeparam>
+    /// <param name="response">The HTTP response.</param>
+    /// <param name="values">The values.</param>
+    /// <param name="isNoData">Whether the response holds no data.</param>
+    /// <param name="customize">Sets the response's extra properties; <see langword="null"/> for none.</param>
+    /// <returns>The typed response, with one part for the HTTP response and its raw body.</returns>
+    private static TResponse CreateResponse<TResponse, T>(
+        InternalApiResponse response,
+        T values,
+        bool isNoData,
+        Func<TResponse, TResponse>? customize)
         where TResponse : MarketDataResponse<T>, new()
     {
         var result = new TResponse
@@ -286,7 +323,7 @@ internal static class JsonResponseParser
             RequestId = response.RequestId,
             RateLimit = response.RateLimit,
             RawBodyBytes = response.Body,
-            IsNoData = IsNoData(response),
+            IsNoData = isNoData,
             Parts =
             [
                 new MarketDataResponsePart
@@ -301,9 +338,6 @@ internal static class JsonResponseParser
         };
         return customize is null ? result : customize(result);
     }
-
-    public static CsvResponse CreateCsvResponse(InternalApiResponse response) =>
-        CreateResponse<CsvResponse, string>(response, Encoding.UTF8.GetString(response.Body));
 
     public static TResponse CreateCompositeResponse<TResponse, T>(
         T values,
@@ -324,7 +358,10 @@ internal static class JsonResponseParser
             Parts = parts
         };
 
-    private static bool IsNoData(InternalApiResponse response)
+    /// <summary>Tells whether a JSON response holds no data.</summary>
+    /// <param name="response">The HTTP response.</param>
+    /// <returns><see langword="true"/> for a 404 or a JSON object whose <c>s</c> is <c>no_data</c>; <see langword="false"/> for any other body, including one that is not a JSON object.</returns>
+    internal static bool IsNoData(InternalApiResponse response)
     {
         if (response.StatusCode == 404)
         {
@@ -334,7 +371,8 @@ internal static class JsonResponseParser
         try
         {
             using var document = JsonDocument.Parse(response.Body);
-            return document.RootElement.TryGetProperty("s", out var status)
+            return document.RootElement.ValueKind == JsonValueKind.Object
+                && document.RootElement.TryGetProperty("s", out var status)
                 && status.ValueKind == JsonValueKind.String
                 && status.GetString() == "no_data";
         }
