@@ -22,7 +22,8 @@ public record OptionsQuoteRequest
     /// <summary>
     /// Pricing model for <c>iv</c> and the greeks on a historical request (<see cref="Date"/>,
     /// <see cref="From"/>, or <see cref="To"/>). Omitting it applies the API's broker-convention
-    /// default; a paid plan is required to set it.
+    /// default. Setting it requires a paid plan: on other plans the API answers HTTP 402, raised
+    /// as a <see cref="Exceptions.MarketDataException"/> with <see cref="Exceptions.MarketDataException.StatusCode"/> 402.
     /// </summary>
     public PricingModel? Model { get; init; }
 
