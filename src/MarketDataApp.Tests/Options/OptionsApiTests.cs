@@ -204,6 +204,9 @@ public sealed class OptionsApiTests
 
         await client.Options.GetChainAsync(new OptionsChainRequest("AAPL") { Model = PricingModel.Baw });
         Assert.Contains("model=baw", handler.LastRequest.RequestUri.Query);
+
+        await client.Options.GetChainAsync(new OptionsChainRequest("AAPL") { Model = PricingModel.Default });
+        Assert.Contains("model=default", handler.LastRequest.RequestUri.Query);
     }
 
     [Fact]
@@ -223,10 +226,18 @@ public sealed class OptionsApiTests
 
         await client.Options.GetQuoteAsync(new OptionsQuoteRequest("AAPL250117C00150000") { Model = PricingModel.Baw });
         Assert.Contains("model=baw", handler.LastRequest.RequestUri.Query);
+
+        await client.Options.GetQuoteAsync(new OptionsQuoteRequest("AAPL250117C00150000") { Model = PricingModel.Default });
+        Assert.Contains("model=default", handler.LastRequest.RequestUri.Query);
     }
 
-    [Fact]
-    public async Task GetQuotesAsync_AppliesPricingModelToEachSymbol()
+    [Theory]
+    [InlineData(PricingModel.Bsm, "bsm")]
+    [InlineData(PricingModel.Bjs, "bjs")]
+    [InlineData(PricingModel.Crr, "crr")]
+    [InlineData(PricingModel.Baw, "baw")]
+    [InlineData(PricingModel.Default, "default")]
+    public async Task GetQuotesAsync_AppliesPricingModelToEachSymbol(PricingModel model, string wireValue)
     {
         var queries = new ConcurrentBag<string>();
         var handler = new StubHttpMessageHandler(request =>
@@ -237,10 +248,10 @@ public sealed class OptionsApiTests
         var client = MarketDataTestClient.Create(handler);
 
         await client.Options.GetQuotesAsync(
-            new OptionsQuotesRequest("AAPL250117C00150000", "MSFT250117C00400000") { Model = PricingModel.Crr });
+            new OptionsQuotesRequest("AAPL250117C00150000", "MSFT250117C00400000") { Model = model });
 
         Assert.Equal(2, queries.Count);
-        Assert.All(queries, query => Assert.Contains("model=crr", query));
+        Assert.All(queries, query => Assert.Contains($"model={wireValue}", query));
     }
 
 }

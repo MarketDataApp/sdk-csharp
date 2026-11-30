@@ -60,13 +60,14 @@ new OptionsChainRequest(string symbol)
 Overrides the pricing model used for `iv` and the greeks on a historical (`Date`) request:
 
 ```csharp
-PricingModel.Bsm   // Black-Scholes-Merton — prices every contract, American or European
-PricingModel.Bjs   // Bjerksund-Stensland 2002 — American contracts; European contracts keep Bsm
-PricingModel.Crr   // Cox-Ross-Rubinstein binomial tree — American contracts; European contracts keep Bsm
-PricingModel.Baw   // Barone-Adesi-Whaley — American contracts; European contracts keep Bsm
+PricingModel.Bsm     // Black-Scholes-Merton — prices every contract, American or European
+PricingModel.Bjs     // Bjerksund-Stensland 2002 — American contracts; European contracts keep Bsm
+PricingModel.Crr     // Cox-Ross-Rubinstein binomial tree — American contracts; European contracts keep Bsm
+PricingModel.Baw     // Barone-Adesi-Whaley — American contracts; European contracts keep Bsm
+PricingModel.Default // the default models, the same as omitting Model
 ```
 
-Omitting `Model` applies the API's own broker-convention default per contract (American contracts use `Bjs`, European contracts use `Bsm`). Setting it requires `Date` and a paid plan: the API returns a 400 without a historical date, and a 402 on a plan that does not include it.
+Omitting `Model` applies the API's own broker-convention default per contract (American contracts use `Bjs`, European contracts use `Bsm`); `PricingModel.Default` asks for the same thing explicitly. Setting it requires `Date` and a paid plan: the API returns a 400 without a historical date, and a 402 on a plan that does not include it.
 
 ### ExpirationFilter
 

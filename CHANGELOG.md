@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `PricingModel` enum (Bsm, Bjs, Crr, Baw) selecting the pricing model for iv and greeks on a historical options request (API release 3.0.0).
+- `PricingModel` enum (Bsm, Bjs, Crr, Baw, Default) selecting the pricing model for iv and greeks on a historical options request (API release 3.0.0). `Default` sends `model=default`, the API's default models, the same as omitting the model.
 - `OptionsChainRequest.Model`, `OptionsQuoteRequest.Model`, and `OptionsQuotesRequest.Model`: the API's new `model` parameter. Omitting it applies the broker-convention default (API release 3.0.0).
 
 ## [1.1.0] - 2026-11-27

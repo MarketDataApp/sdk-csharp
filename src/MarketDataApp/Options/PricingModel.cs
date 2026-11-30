@@ -18,6 +18,12 @@ public enum PricingModel
 
     /// <summary>Barone-Adesi-Whaley. Prices American contracts; European contracts keep <c>bsm</c>.</summary>
     Baw,
+
+    /// <summary>
+    /// The API's default models, the same as omitting the model: Bjerksund-Stensland for American
+    /// contracts and Black-Scholes-Merton for European contracts.
+    /// </summary>
+    Default,
 }
 
 internal static class PricingModelExtensions
@@ -28,6 +34,7 @@ internal static class PricingModelExtensions
         PricingModel.Bjs => "bjs",
         PricingModel.Crr => "crr",
         PricingModel.Baw => "baw",
+        PricingModel.Default => "default",
         _ => throw new ArgumentOutOfRangeException(nameof(model), model, null),
     };
 }
