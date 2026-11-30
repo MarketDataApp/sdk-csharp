@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-30
+
 ### Added
 
 - `PricingModel` enum (Bsm, Bjs, Crr, Baw, Default) selecting the pricing model for iv and greeks on a historical options request (API release 3.0.0). `Default` sends `model=default`, the API's default models, the same as omitting the model.
@@ -183,6 +185,7 @@ MarketData.app SDK requirements sections they satisfy.
   empty" warning: Source Link and `ContinuousIntegrationBuild` are gated to CI,
   where the repository resolves normally.
 
-[Unreleased]: https://github.com/MarketDataApp/sdk-csharp/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/MarketDataApp/sdk-csharp/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/MarketDataApp/sdk-csharp/releases/tag/v1.2.0
 [1.1.0]: https://github.com/MarketDataApp/sdk-csharp/releases/tag/v1.1.0
 [1.0.0]: https://github.com/MarketDataApp/sdk-csharp/releases/tag/v1.0.0
