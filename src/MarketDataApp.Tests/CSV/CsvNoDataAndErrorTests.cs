@@ -10,8 +10,8 @@ namespace MarketDataApp.Tests.Csv;
 /// <summary>
 /// Every <c>*CsvAsync</c> method against the API's CSV no-data answers (the 200 placeholder in
 /// both shapes, the 404 <c>no_data</c> table) and its 404 error table, each with and without a
-/// leading byte order mark: no-data answers give <c>IsNoData</c> and an empty <c>Csv</c>, and an
-/// error table throws <see cref="NotFoundException"/>, as the JSON path does for the same failure.
+/// leading byte order mark: each gives <c>IsNoData</c> and an empty <c>Csv</c>, as the JSON path
+/// does for the same request.
 /// </summary>
 public sealed class CsvNoDataAndErrorTests
 {
@@ -49,21 +49,26 @@ public sealed class CsvNoDataAndErrorTests
         ["404 no_data table, headers off"] = (HttpStatusCode.NotFound, "no_data,Symbol not found.\r\n", true),
         ["404 no_data table with BOM"] = (HttpStatusCode.NotFound, Bom + "s,errmsg\r\nno_data,Symbol not found.\r\n", false),
         ["404 empty body"] = (HttpStatusCode.NotFound, string.Empty, false),
-    };
-
-    private static readonly Dictionary<string, (string Body, bool HeadersOff)> ErrorBodies = new()
-    {
-        ["404 error table"] = ($"s,errmsg\r\nerror,{ErrorMessage}\r\n", false),
-        ["404 error table, headers off"] = ($"error,{ErrorMessage}\r\n", true),
-        ["404 error table with BOM"] = (Bom + $"s,errmsg\r\nerror,{ErrorMessage}\r\n", false),
-        ["404 JSON error"] = ($$"""{"s":"error","errmsg":"{{ErrorMessage}}"}""", false),
+        ["404 error table"] = (HttpStatusCode.NotFound, $"s,errmsg\r\nerror,{ErrorMessage}\r\n", false),
+        ["404 error table, headers off"] = (HttpStatusCode.NotFound, $"error,{ErrorMessage}\r\n", true),
+        ["404 error table with BOM"] = (HttpStatusCode.NotFound, Bom + $"s,errmsg\r\nerror,{ErrorMessage}\r\n", false),
+        ["404 JSON error"] = (HttpStatusCode.NotFound, $$"""{"s":"error","errmsg":"{{ErrorMessage}}"}""", false),
     };
 
     /// <summary>Pairs every CSV method with every no-data body.</summary>
-    public static TheoryData<string, string> MethodsAndNoDataBodies() => Pairs(NoDataBodies.Keys);
+    public static TheoryData<string, string> MethodsAndNoDataBodies()
+    {
+        var data = new TheoryData<string, string>();
+        foreach (var method in CsvMethods.Keys)
+        {
+            foreach (var bodyName in NoDataBodies.Keys)
+            {
+                data.Add(method, bodyName);
+            }
+        }
 
-    /// <summary>Pairs every CSV method with every 404 error body.</summary>
-    public static TheoryData<string, string> MethodsAndErrorBodies() => Pairs(ErrorBodies.Keys);
+        return data;
+    }
 
     /// <summary>Checks that a no-data answer gives <c>IsNoData</c>, an empty <c>Csv</c>, and an empty <c>.csv</c> file, with the raw body kept.</summary>
     [Theory]
@@ -84,21 +89,6 @@ public sealed class CsvNoDataAndErrorTests
         Assert.Equal(body, Assert.Single(response.Parts).RawBody);
         Assert.Equal(headersOff, handler.LastRequest!.RequestUri!.Query.Contains("headers=false", StringComparison.Ordinal));
         await AssertSavedCsvAsync(response, string.Empty);
-    }
-
-    /// <summary>Checks that a 404 error table or JSON error throws <see cref="NotFoundException"/> with the API's message.</summary>
-    [Theory]
-    [MemberData(nameof(MethodsAndErrorBodies))]
-    public async Task NotFoundErrorAnswer_ThrowsNotFoundException(string method, string bodyName)
-    {
-        var (body, headersOff) = ErrorBodies[bodyName];
-        var client = MarketDataTestClient.Create(Respond(HttpStatusCode.NotFound, body));
-
-        var exception = await Assert.ThrowsAsync<NotFoundException>(
-            () => CsvMethods[method](client, new MarketDataRequestOptions { Headers = headersOff ? false : null }));
-
-        Assert.Equal(404, exception.StatusCode);
-        Assert.Contains(ErrorMessage, exception.Message, StringComparison.Ordinal);
     }
 
     /// <summary>Checks that bodies close to the no-data answer, or with a byte order mark, are still returned as data.</summary>
@@ -137,39 +127,21 @@ public sealed class CsvNoDataAndErrorTests
         Assert.Equal(400, exception.StatusCode);
     }
 
-    /// <summary>Checks that one symbol's 404 error table fails the whole multi-symbol options call, and that it is not retried.</summary>
+    /// <summary>Checks that one symbol's 404 error table gives that symbol an empty, no-data entry and leaves the others as data.</summary>
     [Fact]
-    public async Task OptionsQuotesCsv_OneSymbolErrorTable_FailsTheWholeCall()
+    public async Task OptionsQuotesCsv_OneSymbolErrorTable_IsNoDataForThatSymbol()
     {
-        var requests = 0;
         var client = MarketDataTestClient.Create(new StubHttpMessageHandler(request =>
-        {
-            Interlocked.Increment(ref requests);
-            return request.RequestUri!.AbsolutePath.Contains("BAD", StringComparison.Ordinal)
+            request.RequestUri!.AbsolutePath.Contains("BAD", StringComparison.Ordinal)
                 ? Response(HttpStatusCode.NotFound, $"s,errmsg\r\nerror,{ErrorMessage}\r\n")
-                : Response(HttpStatusCode.OK, $"optionSymbol,bid\r\n{OptionSymbol},1.5\r\n");
-        }));
+                : Response(HttpStatusCode.OK, $"optionSymbol,bid\r\n{OptionSymbol},1.5\r\n")));
 
-        await Assert.ThrowsAsync<NotFoundException>(
-            () => client.Options.GetQuotesCsvAsync([OptionSymbol, "BAD"]));
-        Assert.Equal(2, requests);
-    }
+        var responses = await client.Options.GetQuotesCsvAsync([OptionSymbol, "BAD"]);
 
-    /// <summary>Builds the theory rows of every CSV method crossed with the given body names.</summary>
-    /// <param name="bodyNames">The body names.</param>
-    /// <returns>One row per method and body.</returns>
-    private static TheoryData<string, string> Pairs(IEnumerable<string> bodyNames)
-    {
-        var data = new TheoryData<string, string>();
-        foreach (var method in CsvMethods.Keys)
-        {
-            foreach (var bodyName in bodyNames)
-            {
-                data.Add(method, bodyName);
-            }
-        }
-
-        return data;
+        Assert.True(responses["BAD"].IsNoData);
+        Assert.Equal(string.Empty, responses["BAD"].Csv);
+        Assert.False(responses[OptionSymbol].IsNoData);
+        Assert.Equal($"optionSymbol,bid\r\n{OptionSymbol},1.5\r\n", responses[OptionSymbol].Csv);
     }
 
     /// <summary>Writes the response to a <c>.csv</c> file and checks the file's text.</summary>

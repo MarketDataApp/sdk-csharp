@@ -703,9 +703,9 @@ File.WriteAllText("prices.csv", response.Csv);
 `RequestId`, `RateLimit`, `IsNoData`, `IsComposite`, and `Parts`.
 
 A CSV request ends as the same request in JSON does. When the API reports no data (its CSV
-empty answer, or a 404 no-data answer), `IsNoData` is `true`, `Csv` is empty, and
-`SaveToFile` writes an empty `.csv` file. A 404 error table throws `NotFoundException`. In a
-chunked `GetCandlesCsvAsync`, parts with no data add no rows.
+empty answer, or any 404, including a 404 error table), `IsNoData` is `true`, `Csv` is empty,
+and `SaveToFile` writes an empty `.csv` file. In a chunked `GetCandlesCsvAsync`, parts with no
+data add no rows.
 
 ---
 
@@ -718,7 +718,7 @@ The closed hierarchy is:
 |-----------|-----------|-------------|
 | `AuthenticationException` | 401 or 403 | Invalid or missing token |
 | `BadRequestException` | 400 | Invalid request parameters |
-| `NotFoundException` | 404 | The API reported an error (`s` = `error`), e.g. an option that does not exist; a 404 no-data answer sets `IsNoData` instead |
+| `NotFoundException` | 404 | Reserved for non-data resources that report not found |
 | `RateLimitException` | 429 | Quota exhausted; `RetryAfter` is populated when server supplies `Retry-After` |
 | `ServerException` | 5xx | Upstream server error; `RetryAfter` may be populated |
 | `NetworkException` | 0 | Transport failure or per-attempt timeout |

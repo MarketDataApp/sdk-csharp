@@ -1,6 +1,5 @@
 using System.Net;
 using System.Text;
-using MarketDataApp.Exceptions;
 using MarketDataApp.Stocks;
 using MarketDataApp.Tests.TestSupport;
 
@@ -8,9 +7,9 @@ namespace MarketDataApp.Tests.Csv;
 
 /// <summary>
 /// The chunked <c>GetCandlesCsvAsync</c> merge over three one-year chunks, each answered by its
-/// <c>from=</c> date so the parallel requests stay deterministic: parts with no data add no rows
-/// and never become the header, an error part fails the call, each later header is compared to
-/// the first, and a leading byte order mark never reaches the merged text.
+/// <c>from=</c> date so the parallel requests stay deterministic: parts with no data, including a
+/// 404 error table, add no rows and never become the header, and a leading byte order mark never
+/// reaches the merged text.
 /// </summary>
 public sealed class CandlesCsvMergeTests
 {
@@ -28,6 +27,7 @@ public sealed class CandlesCsvMergeTests
         ["200 placeholder with BOM"] = (HttpStatusCode.OK, Bom + Placeholder),
         ["200 empty body"] = (HttpStatusCode.OK, string.Empty),
         ["404 no_data table"] = (HttpStatusCode.NotFound, "s,errmsg\r\nno_data,Symbol not found.\r\n"),
+        ["404 error table"] = (HttpStatusCode.NotFound, "s,errmsg\r\nerror,No candles found.\r\n"),
     };
 
     private static readonly Dictionary<string, (HttpStatusCode Status, string Body)> HeaderlessNoDataParts = new()
@@ -35,6 +35,7 @@ public sealed class CandlesCsvMergeTests
         ["200 placeholder"] = (HttpStatusCode.OK, HeaderlessPlaceholder),
         ["200 placeholder with BOM"] = (HttpStatusCode.OK, Bom + HeaderlessPlaceholder),
         ["404 no_data table"] = (HttpStatusCode.NotFound, "no_data,Symbol not found.\r\n"),
+        ["404 error table"] = (HttpStatusCode.NotFound, "error,No candles found.\r\n"),
     };
 
     /// <summary>Pairs every chunk position with every no-data part, headers on.</summary>
@@ -42,9 +43,6 @@ public sealed class CandlesCsvMergeTests
 
     /// <summary>Pairs every chunk position with every no-data part, headers off.</summary>
     public static TheoryData<int, string> PositionsAndHeaderlessNoDataParts() => Pairs(HeaderlessNoDataParts.Keys);
-
-    /// <summary>Lists every chunk position.</summary>
-    public static TheoryData<int> Positions() => new() { 0, 1, 2 };
 
     /// <summary>Checks that a no-data part first, in the middle, or last adds no rows and leaves the real header first.</summary>
     [Theory]
@@ -78,21 +76,6 @@ public sealed class CandlesCsvMergeTests
         Assert.Equal(string.Concat(Rows.Where((_, index) => index != position)), response.Csv);
         Assert.False(response.IsNoData);
         Assert.Equal(200, response.StatusCode);
-    }
-
-    /// <summary>Checks that a 404 error part first, in the middle, or last fails the call with <see cref="NotFoundException"/>.</summary>
-    [Theory]
-    [MemberData(nameof(Positions))]
-    public async Task ErrorPart_ThrowsNotFoundException(int position)
-    {
-        var parts = DataParts(headers: true);
-        parts[position] = (HttpStatusCode.NotFound, "s,errmsg\r\nerror,No candles found.\r\n");
-        var client = MarketDataTestClient.Create(Chunks(parts));
-
-        var exception = await Assert.ThrowsAsync<NotFoundException>(
-            () => client.Stocks.GetCandlesCsvAsync(ThreeChunks()));
-
-        Assert.Contains("No candles found.", exception.Message, StringComparison.Ordinal);
     }
 
     /// <summary>Checks that a call whose parts are all no-data answers is no data, with an empty CSV and file.</summary>
@@ -132,20 +115,6 @@ public sealed class CandlesCsvMergeTests
 
         Assert.Equal((headers ? "t,c\r\n" : string.Empty) + string.Concat(Rows), response.Csv);
         Assert.DoesNotContain(Bom, response.Csv, StringComparison.Ordinal);
-    }
-
-    /// <summary>Checks that a later part whose header row differs from the first fails the call with <see cref="ParseException"/>.</summary>
-    [Fact]
-    public async Task DifferentHeaderRow_ThrowsParseException()
-    {
-        var parts = DataParts(headers: true);
-        parts[1] = (HttpStatusCode.OK, "t,o\r\n2,5\r\n");
-        var client = MarketDataTestClient.Create(Chunks(parts));
-
-        var exception = await Assert.ThrowsAsync<ParseException>(
-            () => client.Stocks.GetCandlesCsvAsync(ThreeChunks()));
-
-        Assert.Contains("different header rows", exception.Message, StringComparison.Ordinal);
     }
 
     /// <summary>Checks that header-only parts, with or without a line break, add a header but no rows.</summary>

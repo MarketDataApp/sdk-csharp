@@ -23,7 +23,6 @@ public sealed class MarketsApi
     /// <exception cref="ArgumentException"><paramref name="country"/> is not a two-letter code, or the date window is invalid (<paramref name="date"/> combined with <paramref name="from"/>/<paramref name="to"/>, <paramref name="countback"/> combined with <paramref name="from"/>, or <paramref name="from"/> after <paramref name="to"/>).</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="countback"/> is zero or negative.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -46,7 +45,6 @@ public sealed class MarketsApi
     /// <exception cref="ArgumentException">The request's <c>Country</c> is not a two-letter code, or its date window is invalid (<c>Date</c> combined with <c>From</c>/<c>To</c>, <c>Countback</c> combined with <c>From</c>, or <c>From</c> after <c>To</c>).</exception>
     /// <exception cref="ArgumentOutOfRangeException">The request's <c>Countback</c> is zero or negative.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -90,7 +88,6 @@ public sealed class MarketsApi
     /// <exception cref="ArgumentException"><paramref name="country"/> is not a two-letter code, or the date window is invalid (<paramref name="date"/> combined with <paramref name="from"/>/<paramref name="to"/>, <paramref name="countback"/> combined with <paramref name="from"/>, or <paramref name="from"/> after <paramref name="to"/>).</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="countback"/> is zero or negative.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -112,7 +109,6 @@ public sealed class MarketsApi
     /// <exception cref="ArgumentException">The request's <c>Country</c> is not a two-letter code, or its date window is invalid (<c>Date</c> combined with <c>From</c>/<c>To</c>, <c>Countback</c> combined with <c>From</c>, or <c>From</c> after <c>To</c>).</exception>
     /// <exception cref="ArgumentOutOfRangeException">The request's <c>Countback</c> is zero or negative.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>

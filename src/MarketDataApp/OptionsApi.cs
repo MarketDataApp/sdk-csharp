@@ -19,7 +19,6 @@ public sealed class OptionsApi
     /// <returns>The canonical OCC symbol in <c>Values</c>; when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <c>Values</c> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="userInput"/> is null or blank.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -40,7 +39,6 @@ public sealed class OptionsApi
     /// <returns>The canonical OCC symbol in <c>Values</c>; when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <c>Values</c> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -79,7 +77,6 @@ public sealed class OptionsApi
     /// <returns>The expiration dates plus the <c>Updated</c> timestamp; when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <c>Values</c> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="symbol"/> is null or blank.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -101,7 +98,6 @@ public sealed class OptionsApi
     /// <returns>The expiration dates plus the <c>Updated</c> timestamp; when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <c>Values</c> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -156,7 +152,6 @@ public sealed class OptionsApi
     /// <returns>The parsed quotes (bid/ask/mid, greeks, open interest); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <c>Values</c> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="optionSymbol"/> is null or blank, or <paramref name="date"/> is combined with <paramref name="from"/>/<paramref name="to"/>, or <paramref name="from"/> is after <paramref name="to"/>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed, e.g. an expired contract (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -178,7 +173,6 @@ public sealed class OptionsApi
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException">The request combines <c>Date</c> with <c>From</c>/<c>To</c>, or has <c>From</c> after <c>To</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed, e.g. an expired contract (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -217,7 +211,6 @@ public sealed class OptionsApi
     /// <exception cref="ArgumentNullException"><paramref name="optionSymbols"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException"><paramref name="optionSymbols"/> is empty or contains a blank symbol, or <paramref name="date"/> is combined with <paramref name="from"/>/<paramref name="to"/>, or <paramref name="from"/> is after <paramref name="to"/>.</exception>
     /// <exception cref="BadRequestException">The API rejected a request as malformed, e.g. an expired contract (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -242,7 +235,6 @@ public sealed class OptionsApi
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException">The request combines <c>Date</c> with <c>From</c>/<c>To</c>, or has <c>From</c> after <c>To</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected a request as malformed, e.g. an expired contract (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -303,7 +295,6 @@ public sealed class OptionsApi
     /// <exception cref="ArgumentException"><paramref name="symbol"/> is null or blank, or a min filter exceeds its max counterpart.</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="delta"/> is outside [-1, 1], <paramref name="strikeLimit"/> is not positive, or a spread/open-interest/volume filter is negative.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -327,7 +318,6 @@ public sealed class OptionsApi
     /// <exception cref="ArgumentException">A min filter on the request exceeds its max counterpart.</exception>
     /// <exception cref="ArgumentOutOfRangeException">The request's <c>Delta</c> is outside [-1, 1], its <c>StrikeLimit</c> is not positive, or a spread/open-interest/volume filter is negative.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -386,7 +376,6 @@ public sealed class OptionsApi
     /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="userInput"/> is null or blank.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -406,7 +395,6 @@ public sealed class OptionsApi
     /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -433,7 +421,6 @@ public sealed class OptionsApi
     /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="symbol"/> is null or blank.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -453,7 +440,6 @@ public sealed class OptionsApi
     /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -483,7 +469,6 @@ public sealed class OptionsApi
     /// <returns>The CSV text plus response metadata (request id, status, rate limit); when the API reports no data, <see cref="MarketDataResponse{T}.IsNoData"/> is <c>true</c> and <see cref="CsvResponse.Csv"/> is empty.</returns>
     /// <exception cref="ArgumentException"><paramref name="optionSymbol"/> is null or blank, or <paramref name="date"/> is combined with <paramref name="from"/>/<paramref name="to"/>, or <paramref name="from"/> is after <paramref name="to"/>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed, e.g. an expired contract (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -504,7 +489,6 @@ public sealed class OptionsApi
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException">The request combines <c>Date</c> with <c>From</c>/<c>To</c>, or has <c>From</c> after <c>To</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed, e.g. an expired contract (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -537,7 +521,6 @@ public sealed class OptionsApi
     /// <exception cref="ArgumentNullException"><paramref name="optionSymbols"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException"><paramref name="optionSymbols"/> is empty or contains a blank symbol, or <paramref name="date"/> is combined with <paramref name="from"/>/<paramref name="to"/>, or <paramref name="from"/> is after <paramref name="to"/>.</exception>
     /// <exception cref="BadRequestException">The API rejected a request as malformed, e.g. an expired contract (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -559,7 +542,6 @@ public sealed class OptionsApi
     /// <exception cref="ArgumentNullException"><paramref name="request"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException">The request combines <c>Date</c> with <c>From</c>/<c>To</c>, or has <c>From</c> after <c>To</c>.</exception>
     /// <exception cref="BadRequestException">The API rejected a request as malformed, e.g. an expired contract (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -617,7 +599,6 @@ public sealed class OptionsApi
     /// <exception cref="ArgumentException"><paramref name="symbol"/> is null or blank, or a min filter exceeds its max counterpart.</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="delta"/> is outside [-1, 1], <paramref name="strikeLimit"/> is not positive, or a spread/open-interest/volume filter is negative.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>
@@ -639,7 +620,6 @@ public sealed class OptionsApi
     /// <exception cref="ArgumentException">A min filter on the request exceeds its max counterpart.</exception>
     /// <exception cref="ArgumentOutOfRangeException">The request's <c>Delta</c> is outside [-1, 1], its <c>StrikeLimit</c> is not positive, or a spread/open-interest/volume filter is negative.</exception>
     /// <exception cref="BadRequestException">The API rejected the request as malformed (HTTP 400).</exception>
-    /// <exception cref="NotFoundException">The API answered HTTP 404 with an error status (<c>s</c> = <c>error</c>) rather than a no-data answer.</exception>
     /// <exception cref="AuthenticationException">The token is missing, invalid, or not entitled to the requested data (HTTP 401 or 403).</exception>
     /// <exception cref="RateLimitException">The plan's request quota is exhausted (HTTP 429, or preemptively from the tracked snapshot); <see cref="RateLimitException.RetryAfter"/> indicates how long to wait.</exception>
     /// <exception cref="ServerException">The API kept returning a 5xx error after the automatic retries.</exception>

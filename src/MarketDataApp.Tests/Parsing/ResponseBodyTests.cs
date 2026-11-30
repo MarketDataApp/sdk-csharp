@@ -4,8 +4,8 @@ using MarketDataApp;
 namespace MarketDataApp.Tests.Parsing;
 
 /// <summary>
-/// Direct tests for <c>ResponseBody</c>: the leading byte order mark, the CSV no-data answer,
-/// and the JSON and CSV error envelopes, including bodies that look close to them but are data.
+/// Direct tests for <c>ResponseBody</c> and the JSON no-data reading: the leading byte order
+/// mark and the CSV no-data answer, including bodies that look close to it but are data.
 /// </summary>
 public sealed class ResponseBodyTests
 {
@@ -45,28 +45,6 @@ public sealed class ResponseBodyTests
     public void IsCsvNoData_MatchesOnlyTheEmptyAnswer(string text, bool expected)
     {
         Assert.Equal(expected, ResponseBody.IsCsvNoData(text));
-    }
-
-    /// <summary>Checks which bodies count as the API's error envelope.</summary>
-    [Theory]
-    [InlineData("""{"s":"error","errmsg":"No option found."}""", true)]
-    [InlineData("""{"s":"no_data","errmsg":"Symbol not found."}""", false)]
-    [InlineData("{not json", false)]
-    [InlineData("s,errmsg\r\nerror,No option found.\r\n", true)]
-    [InlineData("s,errmsg\nerror,No option found.", true)]
-    [InlineData("s,errmsg\r\nerror,\"No option found, try again.\"\r\n", true)]
-    [InlineData("error,No option found.\r\n", true)]
-    [InlineData("error", true)]
-    [InlineData("s,errmsg\r\nno_data,Symbol not found.\r\n", false)]
-    [InlineData("no_data,Symbol not found.\r\n", false)]
-    [InlineData("s,errmsg\r\nerror,a\r\nerror,b\r\n", false)]
-    [InlineData("side,price\r\nerror,1.5\r\n", false)]
-    [InlineData("errors,1.5\r\n", false)]
-    [InlineData("<html>Not Found</html>", false)]
-    [InlineData("", false)]
-    public void IsError_MatchesTheJsonAndCsvErrorEnvelopes(string text, bool expected)
-    {
-        Assert.Equal(expected, ResponseBody.IsError(text));
     }
 
     /// <summary>Checks that the JSON no-data reading never throws for a body that is not a JSON object.</summary>

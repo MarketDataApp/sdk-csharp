@@ -88,11 +88,11 @@ var csv = await client.Stocks.GetPricesCsvAsync(
     ["AAPL", "MSFT"],
     new MarketDataRequestOptions { Headers = true, Human = true });
 
-Console.WriteLine(csv.Csv);                     // the CSV text (also available as Values / RawBody)
+Console.WriteLine(csv.Csv);                     // the CSV text (also available as Values)
 await csv.SaveToFileAsync("prices.csv");        // write it to disk
 ```
 
-`CsvResponse` carries the same metadata as every other response (`StatusCode`, `RequestId`, `RateLimit`, `IsNoData`, ...), with `IsCsv == true`.
+`CsvResponse` carries the same metadata as every other response (`StatusCode`, `RequestId`, `RateLimit`, `IsNoData`, ...), with `IsCsv == true`. `Csv` has no leading byte order mark, and when the API reports no data, `IsNoData` is `true` and `Csv` is empty; `RawBody` keeps the body as the API sent it.
 
 > [!NOTE]
 > **[`MARKETDATA_OUTPUT_FORMAT`]**
