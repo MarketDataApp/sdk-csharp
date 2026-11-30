@@ -331,16 +331,14 @@ public sealed class OptionsIntegrationTests : IntegrationTestBase
     }
 
     /// <summary>
-    /// <c>model</c> is documented so that naming one bypasses the broker conventions a historical
-    /// request otherwise gets ("A named model returns its own output instead") — in particular for
-    /// a contract queried on its own expiration day, which otherwise unconditionally gets "its
-    /// greeks at expiration" rather than the named model's raw (possibly null) output. Querying the
-    /// at-the-money contract for the nearest expiration as of itself, with and without
-    /// <paramref name="model"/>, must therefore disagree on <c>Iv</c> or <c>Delta</c> for that
-    /// contract — something the unfiltered (no <c>Model</c>) chain call cannot satisfy against
-    /// itself.
+    /// Fetches the at-the-money AAPL contract for the nearest expiration on or after
+    /// <see cref="PricingModelAnchor"/>, on its own expiration day, from the chain endpoint once
+    /// without a model and once with <paramref name="model"/>.
     /// </summary>
-    private async Task AssertChainPricingModelChangesIvOrDeltaAsync(PricingModel model)
+    /// <param name="model">The pricing model of the second request.</param>
+    /// <returns>The first row of each response and the expiration date both requests used.</returns>
+    private async Task<(OptionQuote ByDefault, OptionQuote WithModel, DateOnly Expiration)> FetchChainRowsWithAndWithoutModelAsync(
+        PricingModel model)
     {
         var expiration = await ResolveExpirationOnOrAfterAnchorAsync();
 
@@ -363,9 +361,27 @@ public sealed class OptionsIntegrationTests : IntegrationTestBase
         AssertSuccess(withModel.StatusCode);
         Assert.NotEmpty(withModel.Values);
 
+        return (byDefault.Values[0], withModel.Values[0], expiration);
+    }
+
+    /// <summary>
+    /// <c>model</c> is documented so that naming one bypasses the broker conventions a historical
+    /// request otherwise gets ("A named model returns its own output instead") — in particular for
+    /// a contract queried on its own expiration day, which otherwise unconditionally gets "its
+    /// greeks at expiration" rather than the named model's raw (possibly null) output. Querying the
+    /// at-the-money contract for the nearest expiration as of itself, with and without
+    /// <paramref name="model"/>, must therefore disagree on <c>Iv</c> or <c>Delta</c> for that
+    /// contract — something the unfiltered (no <c>Model</c>) chain call cannot satisfy against
+    /// itself.
+    /// </summary>
+    /// <param name="model">A named pricing model, not <see cref="PricingModel.Default"/>.</param>
+    private async Task AssertChainPricingModelChangesIvOrDeltaAsync(PricingModel model)
+    {
+        var (byDefault, withModel, expiration) = await FetchChainRowsWithAndWithoutModelAsync(model);
+
         Assert.True(
-            withModel.Values[0].Iv != byDefault.Values[0].Iv || withModel.Values[0].Delta != byDefault.Values[0].Delta,
-            $"Model={model} produced the same iv/delta as the default pricing for {withModel.Values[0].OptionSymbol} on its own expiration day ({expiration:yyyy-MM-dd}).");
+            withModel.Iv != byDefault.Iv || withModel.Delta != byDefault.Delta,
+            $"Model={model} produced the same iv/delta as the default pricing for {withModel.OptionSymbol} on its own expiration day ({expiration:yyyy-MM-dd}).");
     }
 
     [IntegrationFact]
@@ -385,10 +401,30 @@ public sealed class OptionsIntegrationTests : IntegrationTestBase
         AssertChainPricingModelChangesIvOrDeltaAsync(PricingModel.Baw);
 
     /// <summary>
-    /// Same expiration-day override as <see cref="AssertChainPricingModelChangesIvOrDeltaAsync"/>,
-    /// for the single-contract quotes endpoint.
+    /// <c>model=default</c> is documented as the default models, the same as a request without a
+    /// model. On the contract's own expiration day, where every named model disagrees with the
+    /// default pricing, <see cref="PricingModel.Default"/> must return the same <c>Iv</c> and
+    /// <c>Delta</c> as the call without <c>Model</c>.
     /// </summary>
-    private async Task AssertQuotePricingModelChangesIvOrDeltaAsync(PricingModel model)
+    [IntegrationFact]
+    public async Task Chain_WithPricingModelDefault_MatchesNoModelOnExpirationDay()
+    {
+        var (byDefault, withModel, expiration) = await FetchChainRowsWithAndWithoutModelAsync(PricingModel.Default);
+
+        Assert.True(
+            withModel.Iv == byDefault.Iv && withModel.Delta == byDefault.Delta,
+            $"Model=Default differs from no model for {withModel.OptionSymbol} on its own expiration day ({expiration:yyyy-MM-dd}): iv {withModel.Iv} vs {byDefault.Iv}, delta {withModel.Delta} vs {byDefault.Delta}.");
+    }
+
+    /// <summary>
+    /// Fetches the same at-the-money contract as <see cref="FetchChainRowsWithAndWithoutModelAsync"/>
+    /// from the single-contract quotes endpoint, once without a model and once with
+    /// <paramref name="model"/>.
+    /// </summary>
+    /// <param name="model">The pricing model of the second request.</param>
+    /// <returns>The first row of each response, the option symbol and the expiration date used.</returns>
+    private async Task<(OptionQuote ByDefault, OptionQuote WithModel, string OptionSymbol, DateOnly Expiration)> FetchQuoteRowsWithAndWithoutModelAsync(
+        PricingModel model)
     {
         var expiration = await ResolveExpirationOnOrAfterAnchorAsync();
 
@@ -413,8 +449,20 @@ public sealed class OptionsIntegrationTests : IntegrationTestBase
         AssertSuccess(withModel.StatusCode);
         Assert.NotEmpty(withModel.Values);
 
+        return (byDefault.Values[0], withModel.Values[0], optionSymbol!, expiration);
+    }
+
+    /// <summary>
+    /// Same expiration-day override as <see cref="AssertChainPricingModelChangesIvOrDeltaAsync"/>,
+    /// for the single-contract quotes endpoint.
+    /// </summary>
+    /// <param name="model">A named pricing model, not <see cref="PricingModel.Default"/>.</param>
+    private async Task AssertQuotePricingModelChangesIvOrDeltaAsync(PricingModel model)
+    {
+        var (byDefault, withModel, optionSymbol, expiration) = await FetchQuoteRowsWithAndWithoutModelAsync(model);
+
         Assert.True(
-            withModel.Values[0].Iv != byDefault.Values[0].Iv || withModel.Values[0].Delta != byDefault.Values[0].Delta,
+            withModel.Iv != byDefault.Iv || withModel.Delta != byDefault.Delta,
             $"Model={model} produced the same iv/delta as the default pricing for {optionSymbol} on its own expiration day ({expiration:yyyy-MM-dd}).");
     }
 
@@ -433,4 +481,18 @@ public sealed class OptionsIntegrationTests : IntegrationTestBase
     [IntegrationFact]
     public Task Quote_WithPricingModelBaw_ChangesIvOrDeltaOnExpirationDay() =>
         AssertQuotePricingModelChangesIvOrDeltaAsync(PricingModel.Baw);
+
+    /// <summary>
+    /// Same check as <see cref="Chain_WithPricingModelDefault_MatchesNoModelOnExpirationDay"/>, for
+    /// the single-contract quotes endpoint.
+    /// </summary>
+    [IntegrationFact]
+    public async Task Quote_WithPricingModelDefault_MatchesNoModelOnExpirationDay()
+    {
+        var (byDefault, withModel, optionSymbol, expiration) = await FetchQuoteRowsWithAndWithoutModelAsync(PricingModel.Default);
+
+        Assert.True(
+            withModel.Iv == byDefault.Iv && withModel.Delta == byDefault.Delta,
+            $"Model=Default differs from no model for {optionSymbol} on its own expiration day ({expiration:yyyy-MM-dd}): iv {withModel.Iv} vs {byDefault.Iv}, delta {withModel.Delta} vs {byDefault.Delta}.");
+    }
 }

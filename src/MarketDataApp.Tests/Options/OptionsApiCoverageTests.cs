@@ -422,6 +422,9 @@ public sealed class OptionsApiCoverageTests
 
         await client.Options.GetChainCsvAsync(new OptionsChainRequest("AAPL") { Model = PricingModel.Baw });
         Assert.Contains("model=baw", handler.LastRequest.RequestUri.Query);
+
+        await client.Options.GetChainCsvAsync(new OptionsChainRequest("AAPL") { Model = PricingModel.Default });
+        Assert.Contains("model=default", handler.LastRequest.RequestUri.Query);
     }
 
     [Fact]
@@ -441,10 +444,18 @@ public sealed class OptionsApiCoverageTests
 
         await client.Options.GetQuoteCsvAsync(new OptionsQuoteRequest("AAPL250117C00150000") { Model = PricingModel.Baw });
         Assert.Contains("model=baw", handler.LastRequest.RequestUri.Query);
+
+        await client.Options.GetQuoteCsvAsync(new OptionsQuoteRequest("AAPL250117C00150000") { Model = PricingModel.Default });
+        Assert.Contains("model=default", handler.LastRequest.RequestUri.Query);
     }
 
-    [Fact]
-    public async Task GetQuotesCsvAsync_AppliesPricingModelToEachSymbol()
+    [Theory]
+    [InlineData(PricingModel.Bsm, "bsm")]
+    [InlineData(PricingModel.Bjs, "bjs")]
+    [InlineData(PricingModel.Crr, "crr")]
+    [InlineData(PricingModel.Baw, "baw")]
+    [InlineData(PricingModel.Default, "default")]
+    public async Task GetQuotesCsvAsync_AppliesPricingModelToEachSymbol(PricingModel model, string wireValue)
     {
         var queries = new ConcurrentBag<string>();
         var handler = new StubHttpMessageHandler(request =>
@@ -458,10 +469,10 @@ public sealed class OptionsApiCoverageTests
         var client = MarketDataTestClient.Create(handler);
 
         await client.Options.GetQuotesCsvAsync(
-            new OptionsQuotesRequest("AAPL250117C00150000", "MSFT250117C00400000") { Model = PricingModel.Baw });
+            new OptionsQuotesRequest("AAPL250117C00150000", "MSFT250117C00400000") { Model = model });
 
         Assert.Equal(2, queries.Count);
-        Assert.All(queries, query => Assert.Contains("model=baw", query));
+        Assert.All(queries, query => Assert.Contains($"model={wireValue}", query));
     }
 
     [Fact]
