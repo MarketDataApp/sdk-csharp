@@ -55,6 +55,7 @@ public sealed class ResponseBodyTests
     [InlineData(200, "[1]", false)]
     [InlineData(200, "0\r\n\"\"\r\n", false)]
     [InlineData(404, "", true)]
+    [InlineData(204, "", true)]
     public void JsonIsNoData_ReadsOnlyAJsonObjectStatus(int statusCode, string body, bool expected)
     {
         var response = new InternalApiResponse(

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A 204, which the API sends when its cache cannot serve a request in `Mode.Cached`, now gives
+  `IsNoData` = `true` and empty `Values`, as a 404 does, with `StatusCode` = 204 so a caller can
+  tell a cache miss, worth a live request, from data that does not exist. Before, every JSON
+  method threw `ParseException` ("invalid JSON"), and `GetQuotesAsync` lost the contracts that
+  did have data. The `*CsvAsync` methods already returned an empty `Csv`.
+
 ## [1.2.0] - 2026-11-30
 
 ### Added

@@ -49,6 +49,7 @@ public sealed class CsvNoDataAndErrorTests
         ["404 no_data table, headers off"] = (HttpStatusCode.NotFound, "no_data,Symbol not found.\r\n", true),
         ["404 no_data table with BOM"] = (HttpStatusCode.NotFound, Bom + "s,errmsg\r\nno_data,Symbol not found.\r\n", false),
         ["404 empty body"] = (HttpStatusCode.NotFound, string.Empty, false),
+        ["204 empty body"] = (HttpStatusCode.NoContent, string.Empty, false),
         ["404 error table"] = (HttpStatusCode.NotFound, $"s,errmsg\r\nerror,{ErrorMessage}\r\n", false),
         ["404 error table, headers off"] = (HttpStatusCode.NotFound, $"error,{ErrorMessage}\r\n", true),
         ["404 error table with BOM"] = (HttpStatusCode.NotFound, Bom + $"s,errmsg\r\nerror,{ErrorMessage}\r\n", false),
