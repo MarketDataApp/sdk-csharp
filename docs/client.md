@@ -128,8 +128,8 @@ Every endpoint returns a typed response record derived from `MarketDataResponse<
 public abstract record MarketDataResponse<T>
 {
     public T Values { get; }                          // the typed payload (e.g. IReadOnlyList<StockQuote>)
-    public int StatusCode { get; }                    // 200, 203, or 404
-    public bool IsNoData { get; }                     // true on a 404 "no_data" response
+    public int StatusCode { get; }                    // 200, 203, 204, or 404
+    public bool IsNoData { get; }                     // true on a 404 "no_data" response, or a 204 (not in the cache)
     public string? RequestId { get; }                 // server request id, for support tickets
     public Uri RequestUrl { get; }                    // the absolute request URL
     public RateLimitSnapshot? RateLimit { get; }      // this request's rate limit

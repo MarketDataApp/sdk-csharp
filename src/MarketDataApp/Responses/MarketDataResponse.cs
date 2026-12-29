@@ -37,7 +37,9 @@ public abstract record MarketDataResponse<T> : IMarketDataResponse
 
     /// <summary>
     /// Whether the API returned no data for the request. When <c>true</c>, <see cref="Values"/>
-    /// is an empty collection (or empty string).
+    /// is an empty collection (or empty string). With a <see cref="StatusCode"/> of 204, a request in
+    /// <see cref="Mode.Cached"/> asked for something that is not in the API's cache, so the same
+    /// request in <see cref="Mode.Live"/> may have data.
     /// </summary>
     public bool IsNoData { get; internal init; }
 

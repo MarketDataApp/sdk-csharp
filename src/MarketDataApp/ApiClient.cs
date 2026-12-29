@@ -266,7 +266,7 @@ internal sealed class ApiClient : IDisposable
                 requestUri);
             activity?.SetTag("http.response.status_code", (int)response.StatusCode);
             activity?.SetTag("marketdata.request_id", requestId);
-            // A 2xx or 404 is a usable response (404 == "no data"); anything else is mapped to an
+            // A 2xx or 404 is a usable response (404 and 204 == "no data"); anything else is mapped to an
             // exception here. On the usable path control falls through to the shared return below.
             if ((int)response.StatusCode is not (>= 200 and < 300 or 404))
             {

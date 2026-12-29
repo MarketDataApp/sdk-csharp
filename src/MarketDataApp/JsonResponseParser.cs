@@ -196,7 +196,7 @@ internal static class JsonResponseParser
         bool requireStatus,
         IReadOnlyList<string>? requestedColumns)
     {
-        if (useDefaultForNoData && response.StatusCode == 404)
+        if (useDefaultForNoData && IsNoDataStatus(response.StatusCode))
         {
             return noDataValue;
         }
@@ -278,7 +278,7 @@ internal static class JsonResponseParser
     /// <param name="response">The HTTP response the values were decoded from.</param>
     /// <param name="values">The decoded values.</param>
     /// <param name="customize">Sets the response's extra properties; <see langword="null"/> for none.</param>
-    /// <returns>The typed response; <c>IsNoData</c> is true for a 404 or a JSON status of <c>no_data</c>.</returns>
+    /// <returns>The typed response; <c>IsNoData</c> is true for a 404, a 204 or a JSON status of <c>no_data</c>.</returns>
     public static TResponse CreateResponse<TResponse, T>(
         InternalApiResponse response,
         T values,
@@ -288,11 +288,11 @@ internal static class JsonResponseParser
 
     /// <summary>Wraps a CSV body and the response metadata in a <see cref="CsvResponse"/>.</summary>
     /// <param name="response">The HTTP response.</param>
-    /// <returns>The CSV text without a leading byte order mark; empty, with <c>IsNoData</c> true, for a 404 or a body that holds no data.</returns>
+    /// <returns>The CSV text without a leading byte order mark; empty, with <c>IsNoData</c> true, for a 404, a 204 or a body that holds no data.</returns>
     public static CsvResponse CreateCsvResponse(InternalApiResponse response)
     {
         var text = ResponseBody.ReadText(response.Body);
-        var isNoData = response.StatusCode == 404 || ResponseBody.IsCsvNoData(text);
+        var isNoData = IsNoDataStatus(response.StatusCode) || ResponseBody.IsCsvNoData(text);
         return CreateResponse<CsvResponse, string>(
             response,
             isNoData ? string.Empty : text,
@@ -358,12 +358,17 @@ internal static class JsonResponseParser
             Parts = parts
         };
 
+    /// <summary>Tells whether a status alone means that the response holds no data.</summary>
+    /// <param name="statusCode">The HTTP status code.</param>
+    /// <returns><see langword="true"/> for a 404 and for a 204, which answers a cached-mode request that the API's cache cannot serve.</returns>
+    private static bool IsNoDataStatus(int statusCode) => statusCode is 404 or 204;
+
     /// <summary>Tells whether a JSON response holds no data.</summary>
     /// <param name="response">The HTTP response.</param>
-    /// <returns><see langword="true"/> for a 404 or a JSON object whose <c>s</c> is <c>no_data</c>; <see langword="false"/> for any other body, including one that is not a JSON object.</returns>
+    /// <returns><see langword="true"/> for a 404, a 204 or a JSON object whose <c>s</c> is <c>no_data</c>; <see langword="false"/> for any other body, including one that is not a JSON object.</returns>
     internal static bool IsNoData(InternalApiResponse response)
     {
-        if (response.StatusCode == 404)
+        if (IsNoDataStatus(response.StatusCode))
         {
             return true;
         }

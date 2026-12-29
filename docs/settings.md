@@ -67,6 +67,8 @@ Regardless of the wire format, typed responses always expose dates as `DateTimeO
 | `Mode.Delayed` | `delayed`  |
 | `Mode.Cached`  | `cached`   |
 
+`Mode.Cached` reads only the API's cache. When the cache cannot serve the request, the API sends an HTTP 204: the response has `IsNoData` = `true`, empty `Values` and `StatusCode` = 204, and the same request in `Mode.Live` may have data.
+
 ### Columns
 
 `Columns` restricts the response to the named fields, which reduces both payload size and, on some endpoints, the credits consumed. It applies to both typed and CSV requests. Fields projected away come back as `null` on the typed models — which is why every field on the response records is nullable. Client-level default: `DefaultColumns` (`MARKETDATA_COLUMNS`, comma-separated).

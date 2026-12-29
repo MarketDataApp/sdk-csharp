@@ -703,7 +703,7 @@ File.WriteAllText("prices.csv", response.Csv);
 `RequestId`, `RateLimit`, `IsNoData`, `IsComposite`, and `Parts`.
 
 A CSV request ends as the same request in JSON does. When the API reports no data (its CSV
-empty answer, or any 404, including a 404 error table), `IsNoData` is `true`, `Csv` is empty,
+empty answer, a 204, or any 404, including a 404 error table), `IsNoData` is `true`, `Csv` is empty,
 and `SaveToFile` writes an empty `.csv` file. In a chunked `GetCandlesCsvAsync`, parts with no
 data add no rows.
 
@@ -861,6 +861,20 @@ if (resp.IsNoData)
 {
     Console.WriteLine("No candles available for the requested range.");
     return;
+}
+```
+
+A request in `Mode.Cached` that the API cannot serve from its cache gets an empty HTTP 204, at
+no credit cost, and is no data too. `StatusCode` tells it apart from a 404: after a 204 the same
+request in `Mode.Live` may have data, after a 404 it does not.
+
+```csharp
+var quote = await client.Options.GetQuoteAsync(
+    "AAPL271217C00250000", options: new MarketDataRequestOptions { Mode = Mode.Cached });
+if (quote.StatusCode == 204)
+{
+    quote = await client.Options.GetQuoteAsync(
+        "AAPL271217C00250000", options: new MarketDataRequestOptions { Mode = Mode.Live });
 }
 ```
 
